@@ -1,0 +1,65 @@
+body {
+    margin: 0;
+    font-family: 'Pixelify Sans', sans-serif;
+}
+
+.landing-container {
+    min-height: 100vh;
+    width: 100vw;
+    background: url('/Background.png') no-repeat center bottom fixed;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.title {
+    color: white;
+    font-size: 128px;
+    letter-spacing: -4%;
+    margin-bottom: 32px;
+    margin: 0;
+    text-shadow: 5px 10px 0 black;
+}
+
+.title-wrapper {
+    margin-bottom: 166px;
+    height: 154px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.button-group button {
+    background-color: #A58EFA;
+    border: 2px solid white;
+    border-radius: 12px;
+    padding: 10px 45px;
+    font-size: 32px;
+    cursor: pointer;
+    color: white;
+    text-shadow:
+  -2px -2px 0 black,
+   2px -2px 0 black,
+  -2px  2px 0 black,
+   2px  2px 0 black,
+   0px -2px 0 black,
+   0px  2px 0 black,
+  -2px  0px 0 black,
+   2px  0px 0 black;
+    box-shadow: 0 0 0 2px black,
+    inset 0 0 0 2px black;
+}
+
+.nav-button-link {
+    text-decoration: none;
+    display: block;
+}
