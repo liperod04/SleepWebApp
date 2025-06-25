@@ -61,7 +61,8 @@ body {
     line-height: normal;
 }
 
-.nav-button-link {
-    text-decoration: none;
-    display: block;
+.button-group .button:hover {
+  background-color: #925EFF;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
 }
