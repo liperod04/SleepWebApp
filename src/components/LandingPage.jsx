@@ -8,11 +8,15 @@ function LandingPage() {
         <h1 className="title">(Project Title)</h1>
       </div>
       <div className="button-group">
-        <Link to="/login" className="nav-button-link">
-          <button>Login</button>
+        <Link to="/login" className="button">
+          Login
         </Link>
-        <button>Create Acc</button>
-        <button>About</button>
+        <Link to="/create" className="button">
+          Create Acc
+        </Link>
+        <Link to="/about" className="button">
+          About
+        </Link>
       </div>
     </div>
   );

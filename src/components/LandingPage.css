@@ -38,7 +38,7 @@ body {
     gap: 30px;
 }
 
-.button-group button {
+.button-group .button {
     background-color: #A58EFA;
     border: 2px solid white;
     border-radius: 12px;
@@ -57,6 +57,8 @@ body {
    2px  0px 0 black;
     box-shadow: 0 0 0 2px black,
     inset 0 0 0 2px black;
+    text-align: center;
+    line-height: normal;
 }
 
 .nav-button-link {
