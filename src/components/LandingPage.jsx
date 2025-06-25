@@ -4,7 +4,7 @@ import "./LandingPage.css";
 function LandingPage() {
   return (
     <div className="landing-container">
-      <div className="title-wrapper">
+      <div className="landing-title-wrapper">
         <h1 className="title">(Project Title)</h1>
       </div>
       <div className="button-group">

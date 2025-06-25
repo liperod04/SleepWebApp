@@ -23,7 +23,7 @@ body {
     text-shadow: 5px 10px 0 black;
 }
 
-.title-wrapper {
+.landing-title-wrapper {
     margin-bottom: 166px;
     height: 154px;
     display: flex;
@@ -61,7 +61,7 @@ body {
     line-height: normal;
 }
 
-.button-group .button:hover {
+.button:hover {
   background-color: #925EFF;
   cursor: pointer;
   transition: background-color 0.2s ease-in-out;

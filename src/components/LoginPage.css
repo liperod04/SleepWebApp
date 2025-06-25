@@ -11,7 +11,8 @@
 
 .login-box h2 {
   text-align: center;
-  margin-bottom: 20px;
+  margin-bottom: 50px;
+  margin-top: 1px;
   font-size: 30px;
   color: white;
   text-shadow:
@@ -48,9 +49,10 @@
 .login-container > button {
   margin-top: 20px;
   padding: 10px;
-  width: 150px;
+  width: 200px;
   align-self: center;
   font-family: 'Pixelify Sans', sans-serif;
+  font-size: 20px;
   color: white;
   background-color: #A58EFA;
   border: 2px solid white;
@@ -73,4 +75,12 @@
   background-color: #925EFF;
   cursor: pointer;
   transition: background-color 0.2s ease-in-out;
+}
+
+.login-title-wrapper {
+    margin-bottom: 166px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
