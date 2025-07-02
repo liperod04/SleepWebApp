@@ -46,7 +46,7 @@
   font-family: 'Pixelify Sans', sans-serif
 }
 
-.login-container > button {
+.login-container a > button {
   margin-top: 20px;
   padding: 10px;
   width: 200px;
@@ -71,7 +71,7 @@
    1px  0px 0 black;
 }
 
-.login-container > button:hover {
+.login-container a > button:hover {
   background-color: #925EFF;
   cursor: pointer;
   transition: background-color 0.2s ease-in-out;

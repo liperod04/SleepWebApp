@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "./LoginPage.css";
 
 function LoginPage() {
@@ -11,7 +12,9 @@ function LoginPage() {
         <input type="email" placeholder="Email" />
         <input type="password" placeholder="Password" />
       </div>
-      <button>Log in</button>
+      <Link to="/home">
+        <button>Log in</button>
+      </Link>
     </div>
   );
 }
