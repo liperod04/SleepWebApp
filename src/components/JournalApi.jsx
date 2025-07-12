@@ -2,7 +2,7 @@ const API_URL = 'https://your-api-url.execute-api.region.amazonaws.com'; // Repl
 
 {/* fetch data for a given entry; index by date*/}
 export async function getEntry(date) {
-    const res = await fetch('/api/journal/${date}');
+    const res = await fetch('/api/journal/${date}'); 
     return await res.json();
 }
 

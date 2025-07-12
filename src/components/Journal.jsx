@@ -1,11 +1,11 @@
 import React, {useState, useEffect} from 'react';
 import PageFlipper from './PageFlipper';
 import JournalEntry from './JournalEntry';
-import { getEntry, saveEntry } from './JournalApi'
+import { getEntry, saveEntry } from './JournalApi';
 
 /* modal window: appears on top of the current page */
 
-function Journal( {onClose}) {
+function Journal( {onClose}) {  
     /* date (journal key) in YYYY-MM-DD format */
     const [currentDate, setCurrentDate] = useState(new Date().toISOString().slice(0, 10));
     /* entry (key-value)*/
