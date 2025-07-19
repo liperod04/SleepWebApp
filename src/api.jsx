@@ -1,3 +1,6 @@
+// data sent to backend as json string
+// data received converted back to json string 
+
 const API_BASE = 'https://9krlwv96u8.execute-api.us-east-1.amazonaws.com';
 
 export const getEntries = async (userId) => {
@@ -17,7 +20,7 @@ export const createEntry = async (entry) => {
     timeInBed: "HH:MM"
     timeToSleep: "HH:MM"
     wakeUpTime: "HH:MM"
-    caffeineAfter6pm: bool,
+    timeOfLastCaffeineConsumption: "HH:MM",
     exerciseToday: bool,
     lighting: string,
     noise: string,
@@ -27,7 +30,7 @@ export const createEntry = async (entry) => {
     usedScreensBeforeBed: bool,
     } */
   const res = await fetch(`${API_BASE}/entries`, {
-    method: 'POST',
+    method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(entry),
   });
