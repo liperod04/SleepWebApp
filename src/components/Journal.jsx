@@ -45,7 +45,11 @@ function Journal({ onClose }) {
           <JournalEntry data={entryData} onSave={handleSave} />
         </div>
         <div className="journal-right">
-          <button className="pixel-button">Hey</button>
+          <div className="right-content">
+            <div className="pet-wrapper">
+              <img className="pet-icon" src="catlogo.png" alt="Pet Icon" />
+            </div>
+          </div>
         </div>
       </div>
     </div>
