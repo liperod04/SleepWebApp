@@ -5,7 +5,7 @@ function AboutPage() {
   return (
     <div className="about-container">
       <div className="about-title-wrapper">
-        <h1 className="title">(Project Title)</h1>
+        <h1 className="title">SlumberNotes</h1>
       </div>
       <div className="about-box">
         <div className="about-letter">

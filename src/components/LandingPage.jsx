@@ -5,7 +5,7 @@ function LandingPage() {
   return (
     <div className="landing-container">
       <div className="landing-title-wrapper">
-        <h1 className="title">(Project Title)</h1>
+        <h1 className="title">SlumberNotes</h1>
       </div>
       <div className="button-group">
         <Link to="/login" className="button">

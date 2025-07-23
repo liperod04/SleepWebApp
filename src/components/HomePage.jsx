@@ -11,7 +11,7 @@ function HomePage() {
   return (
     <div className="home-container">
       <div className="home-title-wrapper">
-        <h1 className="title">(Project Title)</h1>
+        <h1 className="title">SlumberNotes</h1>
       </div>
       <div className="life-container">
         <img className="pet-icon" src="catlogo.png" alt="Pet Icon" />
