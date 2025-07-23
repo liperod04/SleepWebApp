@@ -37,7 +37,7 @@ function Journal({ onClose }) {
         {/* prop passed from HomePage.jsx*/}
         <div className="journal-left">
           <div className="journal-tab-buttons">
-            <button className="pixel-button" onClick={onClose}>
+            <button className="bookmark-close" onClick={onClose}>
               Close
             </button>
           </div>
