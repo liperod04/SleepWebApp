@@ -1,41 +1,59 @@
 // JournalEntry.jsx
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
+import "./Button.css";
 
 function JournalEntry({ data, onSave }) {
   const [form, setForm] = useState({
-    sleepHours: '',
-    timeToFallAsleep: '',
-    lighting: 'dark',
-    noise: 'silent',
-    notes: ''
+    sleepHours: "",
+    timeToFallAsleep: "",
+    lighting: "dark",
+    noise: "silent",
+    notes: "",
   });
 
   useEffect(() => {
-    setForm(data || {
-      sleepHours: '',
-      timeToFallAsleep: '',
-      lighting: 'dark',
-      noise: 'silent',
-      notes: ''
-    });
+    setForm(
+      data || {
+        sleepHours: "",
+        timeToFallAsleep: "",
+        lighting: "dark",
+        noise: "silent",
+        notes: "",
+      }
+    );
   }, [data]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setForm(prev => ({ ...prev, [name]: value }));
+    setForm((prev) => ({ ...prev, [name]: value }));
   };
 
   return (
-    <form onSubmit={(e) => { e.preventDefault(); onSave(form); }}>
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSave(form);
+      }}
+    >
       <label>
         Hours of Sleep:
-        <input type="number" name="sleepHours" value={form.sleepHours} onChange={handleChange} />
+        <input
+          type="number"
+          name="sleepHours"
+          value={form.sleepHours}
+          onChange={handleChange}
+        />
       </label>
       <label>
         Time to Fall Asleep (minutes):
-        <input type="number" name="timeToFallAsleep" value={form.timeToFallAsleep} onChange={handleChange} />
+        <input
+          type="number"
+          name="timeToFallAsleep"
+          value={form.timeToFallAsleep}
+          onChange={handleChange}
+        />
       </label>
-      <label> 
+      <label>
         Lighting:
         <select name="lighting" value={form.lighting} onChange={handleChange}>
           <option>dark</option>
@@ -55,9 +73,15 @@ function JournalEntry({ data, onSave }) {
       </label>
       <label>
         Notes:
-        <textarea name="notes" value={form.notes} onChange={handleChange}></textarea>
+        <textarea
+          name="notes"
+          value={form.notes}
+          onChange={handleChange}
+        ></textarea>
       </label>
-      <button type="submit">Save</button>
+      <button className="pixel-button" type="submit">
+        Save
+      </button>
     </form>
   );
 }

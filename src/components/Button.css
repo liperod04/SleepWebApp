@@ -1,0 +1,33 @@
+.pixel-button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  min-width: 80px;
+  max-width: 300px;
+  display: inline-block;
+  align-self: center;
+  font-family: 'Pixelify Sans', sans-serif;
+  font-size: 20px;
+  color: white;
+  background-color: #A58EFA;
+  border: 2px solid white;
+  box-shadow:
+    0 0 2px black,
+    inset 0 0 2px black;
+  text-align: center;
+  line-height: normal;
+  text-shadow:
+    -1px -1px 0 black,
+     1px -1px 0 black,
+    -1px  1px 0 black,
+     1px  1px 0 black,
+     0px -1px 0 black,
+     0px  1px 0 black,
+    -1px  0px 0 black,
+     1px  0px 0 black;
+}
+
+.pixel-button:hover {
+  background-color: #925EFF;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}

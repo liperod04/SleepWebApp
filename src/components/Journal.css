@@ -1,0 +1,66 @@
+.journal-container {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px auto;
+    width: 1000px;
+    height: 650px;
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    position: relative;
+}
+
+.journal-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: #ccc;
+  transform: translateX(-50%);
+}
+
+.journal-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  position: relative;
+}
+
+.journal-right {
+  flex: 1;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* space between fields */
+}
+
+form label {
+  display: flex;
+  flex-direction: row;
+  font-weight: bold;
+}
+
+form input,
+form select,
+form textarea {
+  flex: 1;
+}
+
+.journal-tab-buttons {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateX(-100%);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* spacing between buttons */
+  padding: 10px;
+}
