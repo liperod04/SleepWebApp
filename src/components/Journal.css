@@ -17,7 +17,7 @@
 .journal-container::before {
   content: "";
   position: absolute;
-  top: 0;
+  top: 20px;
   bottom: 0;
   left: 50%;
   width: 2px;
@@ -37,7 +37,6 @@
 .journal-right {
   flex: 1;
 }
-
 
 form {
   display: flex;
@@ -67,11 +66,22 @@ form textarea {
 }
 
 .bookmark-close {
+  text-shadow:
+    -1px -1px 0 black,
+     1px -1px 0 black,
+    -1px  1px 0 black,
+     1px  1px 0 black,
+     0px -1px 0 black,
+     0px  1px 0 black,
+    -1px  0px 0 black,
+     1px  0px 0 black;
+  font-family: 'Pixelify Sans', sans-serif;
+  font-size: 18px;
+  color: white;
   background: transparent;
   border: none;
-  color: white;
   cursor: pointer;
   position: absolute;
-  top: 33px; /* place on green tab */
+  top: 37px; /* place on green tab */
   left: -30px;
 }

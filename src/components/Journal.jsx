@@ -45,7 +45,7 @@ function Journal({ onClose }) {
           <JournalEntry data={entryData} onSave={handleSave} />
         </div>
         <div className="journal-right">
-          <button>Hey</button>
+          <button className="pixel-button">Hey</button>
         </div>
       </div>
     </div>
