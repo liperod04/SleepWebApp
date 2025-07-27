@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@theme { 
+  /* ✅ Custom brand colors */
+  --color-sleep-blue: oklch(0.72 0.11 221.19);
+  --color-calm-green: oklch(0.72 0.13 150.19);
+  --color-midnight: #121063;
+
+  /* ✅ Fonts */
+  --font-sans: 'Poppins', sans-serif;
+  --font-display: 'Playfair Display', serif;
+
+  /* ✅ Box shadows */
+  --shadow-glow: 0 0 15px rgba(59, 130, 246, 0.5);
+
+  /* ✅ Optional: override breakpoints */
+  --breakpoint-sm: 30rem;
+  --breakpoint-md: 48rem;
+
+  /* ✅ Optional: remove defaults if you want only custom styles */
+  /* --color-*: initial; */
+}
