@@ -1,76 +1,50 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import TimeInput from './TimeInput';
 import SleepQualitySlider from './SleepQualitySlider';
 import StressLevelSlider from './StressLevelSlider';
 import BehaviorCheckboxGroup from './BehaviorCheckboxGroup';
 import LightingNoiseSelect from './LightingNoiseSelect';
-import NotesTextarea from './NotesTextArea';
+import NotesTextarea from './NotesTextarea';
 
-/*
-State variable for accessing an entry. 
-Dates stored in YYYY-MM-DD format. Defaults to current date. 
-*/
+const SleepJournalForm = ({ initialEntry, date, onSubmit }) => {
+  const [entry, setEntry] = useState(initialEntry);
 
-const SleepJournalForm = () => {
-    const [entry, setEntry] = useState({
-        date: new Date().toISOString().split('T')[0], 
-        timeInBed: '',
-        timeToSleep: '',
-        wakeUpTime: '',
-        sleepQuality: 5,
-        stressLevel: 5,
-        usedScreensBeforeBed: false,
-        exercisedToday: false,
-        caffeineAfter6pm: false,
-        lighting: '',
-        noise: '',
-        notes: '',
-    });
-    /* 
-    Update a single field in an entry object. 
-    Copies current object value to prev, updates given field with given value.
-    */
-    const updateEntry = (field, value) => {
-        setEntry(prev => ({ ...prev, [field]: value }));
-    };
-    /*
-    Passed as form's onSubmit handler. Runs when user clicks "Submit".
-    Prevents browser's default behavior (refresh upon submission).
-    Prints form state to console for debugging purposes.
+  // Load new entry whenever the date changes
+  useEffect(() => {
+    setEntry(initialEntry);
+  }, [initialEntry]);
 
-    TODO: Hook up to saveEntry later
-    */
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        console.log('Submitting:', entry);
-    };
+  const updateEntry = (field, value) => {
+    setEntry(prev => ({ ...prev, [field]: value }));
+  };
 
-    return (
-        <form onSubmit={handleSubmit} className="w-full max-w-2xl mx-auto p-6 bg-white rounded-2xl shadow">
-        <h2 className="text-2xl font-bold mb-4">Sleep Journal Entry</h2>
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log('Submitting entry:', entry);
+    onSubmit(entry);
+  };
 
-        {/* Time Inputs */}
-        <TimeInput label="Time in Bed" value={entry.timeInBed} onChange={val => updateEntry('timeInBed', val)} />
-        <TimeInput label="Wake Up Time" value={entry.wakeUpTime} onChange={val => updateEntry('wakeUpTime', val)} />
+  if (!entry) return null;
 
-        {/* Sliders */}
-        <SleepQualitySlider value={entry.sleepQuality} onChange={val => updateEntry('sleepQuality', val)} />
-        <StressLevelSlider value={entry.stressLevel} onChange={val => updateEntry('stressLevel', val)} />
+  return (
+    <form onSubmit={handleSubmit} className="w-full">
+      <h3 className="text-lg font-semibold mb-4">Journal Entry for {date}</h3>
 
-        {/* Behavior checkboxes */}
-        <BehaviorCheckboxGroup entry={entry} onChange={updateEntry} />
+      <TimeInput label="Time in Bed" value={entry.timeInBed} onChange={val => updateEntry('timeInBed', val)} />
+      <TimeInput label="Wake Up Time" value={entry.wakeUpTime} onChange={val => updateEntry('wakeUpTime', val)} />
 
-        {/* Dropdowns */}
-        <LightingNoiseSelect lighting={entry.lighting} noise={entry.noise} onChange={updateEntry} />
+      <SleepQualitySlider value={entry.sleepQuality} onChange={val => updateEntry('sleepQuality', val)} />
+      <StressLevelSlider value={entry.stressLevel} onChange={val => updateEntry('stressLevel', val)} />
 
-        {/* Notes */}
-        <NotesTextarea value={entry.notes} onChange={val => updateEntry('notes', val)} />
+      <BehaviorCheckboxGroup entry={entry} onChange={updateEntry} />
+      <LightingNoiseSelect lighting={entry.lighting} noise={entry.noise} onChange={updateEntry} />
+      <NotesTextarea value={entry.notes} onChange={val => updateEntry('notes', val)} />
 
-        <button type="submit" className="mt-6 w-full bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-xl font-semibold">
-            Submit Entry
-        </button>
-        </form>
-    );
+      <button type="submit" className="mt-6 w-full bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-xl font-semibold">
+        Save Entry
+      </button>
+    </form>
+  );
 };
 
 export default SleepJournalForm;
