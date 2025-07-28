@@ -10,7 +10,7 @@ import {
   CartesianGrid,
   ResponsiveContainer,
 } from "recharts";
-import { sleepEntries } from "../data/mockData";
+import { sleepEntries } from "../data/mockSleepData";
 
 const convertTimeToDecimal = (timeStr) => {
   const [hours, minutes] = timeStr.split(":").map(Number);
