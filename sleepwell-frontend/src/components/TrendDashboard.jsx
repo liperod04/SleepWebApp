@@ -7,6 +7,10 @@ const TrendDashboard = () => {
   const userId = "test1"; // Static mock user for now
 
   useEffect(() => {
+  console.log("Fetched entries:", entries);
+}, [entries]);
+
+  useEffect(() => {
     const today = new Date();
     const start = new Date();
     start.setDate(today.getDate() - range + 1);
