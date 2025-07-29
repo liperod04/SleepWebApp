@@ -10,50 +10,54 @@ const shiftDate = (dateStr, offsetDays) => {
   return d.toISOString().split('T')[0];
 };
 
-// Simulated entry storage (replace with backend later)
-const mockEntries = {
-  '2025-07-26': {
-    timeInBed: '22:30',
-    timeToSleep: '23:00',
-    wakeUpTime: '07:00',
-    sleepQuality: 8,
-    stressLevel: 4,
-    usedScreensBeforeBed: false,
-    exercisedToday: true,
-    caffeineAfter6pm: false,
-    lighting: 'Dim',
-    noise: 'Fan',
-    notes: 'Felt well-rested.',
-  },
-};
-
 const Journal = () => {
   const [currentDate, setCurrentDate] = useState(todayString());
   const [entry, setEntry] = useState(null);
 
-  // Simulate fetching entry for a given date
+  // Fetch entry for the selected date from the backend
   useEffect(() => {
-    const saved = mockEntries[currentDate];
-    setEntry(
-      saved || {
-        timeInBed: '',
-        timeToSleep: '',
-        wakeUpTime: '',
-        sleepQuality: 5,
-        stressLevel: 5,
-        usedScreensBeforeBed: false,
-        exercisedToday: false,
-        caffeineAfter6pm: false,
-        lighting: '',
-        noise: '',
-        notes: '',
+    const fetchEntry = async () => {
+      try {
+        const res = await fetch(
+          `https://9krlwv96u8.execute-api.us-east-1.amazonaws.com/dev/getEntry?userId=test1&date=${currentDate}`
+        );
+
+        if (res.status === 404) {
+          // No entry exists yet
+          setEntry({
+            timeInBed: '',
+            timeToSleep: '',
+            wakeUpTime: '',
+            sleepQuality: 5,
+            stressLevel: 5,
+            usedScreensBeforeBed: false,
+            exercisedToday: false,
+            caffeineAfter6pm: false,
+            lighting: '',
+            noise: '',
+            notes: '',
+          });
+          return;
+        }
+
+        if (!res.ok) {
+          throw new Error("Failed to fetch entry");
+        }
+
+        const data = await res.json();
+        setEntry(data);
+      } catch (err) {
+        console.error("Error loading entry:", err);
+        setEntry(null); // Or set a fallback UI
       }
-    );
+    };
+
+    fetchEntry();
   }, [currentDate]);
 
   const handleSubmit = (updatedEntry) => {
     console.log(`Saving entry for ${currentDate}:`, updatedEntry);
-    mockEntries[currentDate] = updatedEntry;
+    // No mockEntries update needed anymore — real backend is used
   };
 
   const goToPreviousDay = () => setCurrentDate(prev => shiftDate(prev, -1));
