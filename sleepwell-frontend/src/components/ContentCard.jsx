@@ -18,7 +18,7 @@ const ContentCard = ({ type, title, description, image, url }) => {
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-block mt-4 text-sm text-blue-600 hover:underline"
+          className="inline-block mt-4 text-sm text-[#876093] hover:underline"
         >
           {type === 'video' ? 'Watch Video →' : 'Read More →'}
         </a>

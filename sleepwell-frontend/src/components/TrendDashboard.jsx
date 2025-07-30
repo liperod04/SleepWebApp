@@ -137,7 +137,7 @@ const TrendDashboard = () => {
             <XAxis dataKey="date" />
             <YAxis unit="h" />
             <Tooltip />
-            <Bar dataKey="hours" fill="#60A5FA" />
+            <Bar dataKey="hours" fill="#876093" />
           </BarChart>
         </ResponsiveContainer>
       </div>

@@ -89,7 +89,7 @@ const SleepJournalForm = ({ initialEntry, date, onSubmit }) => {
 
       <button
         type="submit"
-        className="mt-6 w-full bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-xl font-semibold"
+        className="mt-6 w-full bg-[#876093] hover:bg-[#55385f] text-white py-2 px-4 rounded-xl font-semibold"
       >
         Save Entry
       </button>

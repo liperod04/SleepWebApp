@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
-/* ✅ Global font override */
+/* ✅ Global font and background */
 body {
   font-family: 'Inter Tight', sans-serif;
   font-weight: 400;
+  background-color: #fdfaf6;
 }

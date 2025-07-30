@@ -1,22 +1,39 @@
-
-import './styles.css'
-import SleepJournalForm from './components/SleepJournalForm'; 
+import './styles.css';
+import SleepJournalForm from './components/SleepJournalForm';
 import TrendDashboard from "./components/TrendDashboard";
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import ContentHub from './pages/ContentHub';
 import GamificationPanel from "./components/GamificationPanel";
 import Journal from './pages/Journal';
 
-const App = () => {
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  useLocation
+} from 'react-router-dom';
+
+import { AnimatePresence } from 'framer-motion';
+
+// Wrapper to allow AnimatePresence to access location
+const AnimatedRoutes = () => {
+  const location = useLocation();
+
   return (
-    <Router>
-      <Routes>
-        <Route path="/" element={<Journal />} /> 
+    <AnimatePresence mode="wait">
+      <Routes location={location} key={location.pathname}>
+        <Route path="/" element={<Journal />} />
         <Route path="/learn" element={<ContentHub />} />
         <Route path="/streaks" element={<GamificationPanel />} />
         <Route path="/visualize" element={<TrendDashboard />} />
-        
       </Routes>
+    </AnimatePresence>
+  );
+};
+
+const App = () => {
+  return (
+    <Router>
+      <AnimatedRoutes />
     </Router>
   );
 };

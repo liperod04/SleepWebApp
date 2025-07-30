@@ -1,6 +1,28 @@
 import React, { useState } from 'react';
 import contentData from '../data/contentData';
 import ContentCard from '../components/ContentCard';
+import { motion } from 'framer-motion';
+
+const pageVariants = {
+  initial: {
+    x: '100vw',
+    opacity: 0
+  },
+  in: {
+    x: 0,
+    opacity: 1
+  },
+  out: {
+    x: '-100vw',
+    opacity: 0
+  }
+};
+
+const pageTransition = {
+  type: 'tween',
+  ease: 'easeInOut',
+  duration: 0.5
+};
 
 const ContentHub = () => {
   const [filter, setFilter] = useState('all');
@@ -10,7 +32,15 @@ const ContentHub = () => {
     : contentData.filter(item => item.type === filter);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-10">
+    <motion.div
+      initial="initial"
+      animate="in"
+      exit="out"
+      variants={pageVariants}
+      transition={pageTransition}
+      className="max-w-7xl mx-auto px-4 py-10 bg-[#fdfaf6] min-h-screen"
+      style={{ fontFamily: "'Inter Tight', sans-serif" }}
+    >
       <h1 className="text-3xl font-bold text-center text-gray-900 mb-8">Sleep Tips & Guides</h1>
 
       {/* Filter Buttons */}
@@ -21,7 +51,7 @@ const ContentHub = () => {
             onClick={() => setFilter(type)}
             className={`px-4 py-2 rounded-full border ${
               filter === type
-                ? 'bg-blue-600 text-white'
+                ? '	bg-[#876093] text-white'
                 : 'bg-white text-gray-800 hover:bg-blue-50'
             }`}
           >
@@ -48,12 +78,12 @@ const ContentHub = () => {
       <div className="mt-10 text-center">
         <a
           href="/"
-          className="text-blue-600 hover:text-blue-800 underline font-medium text-sm"
+          className="text-[#876093] hover:text-[#55385f] underline font-medium text-sm"
         >
           ← Back to Journal
         </a>
       </div>
-    </div>
+    </motion.div>
   );
 };
 

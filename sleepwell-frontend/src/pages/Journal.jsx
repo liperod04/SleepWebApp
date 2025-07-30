@@ -1,8 +1,29 @@
 import React, { useState, useEffect } from 'react';
 import JournalView from '../components/JournalView';
 import TrendDashboard from '../components/TrendDashboard';
+import { motion } from 'framer-motion';
 
-// Utility functions
+const pageVariants = {
+  initial: {
+    x: '100vw',
+    opacity: 0
+  },
+  in: {
+    x: 0,
+    opacity: 1
+  },
+  out: {
+    x: '-100vw',
+    opacity: 0
+  }
+};
+
+const pageTransition = {
+  type: 'tween',
+  ease: 'easeInOut',
+  duration: 0.5
+};
+
 const todayString = () => {
   const d = new Date();
   d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
@@ -18,7 +39,7 @@ const shiftDate = (dateStr, offsetDays) => {
 const Journal = () => {
   const [currentDate, setCurrentDate] = useState(todayString());
   const [entry, setEntry] = useState(null);
-  const [refreshKey, setRefreshKey] = useState(0); // used to re-render TrendDashboard
+  const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {
     const fetchEntry = async () => {
@@ -61,7 +82,7 @@ const Journal = () => {
 
   const handleSubmit = (updatedEntry) => {
     console.log(`Saving entry for ${currentDate}:`, updatedEntry);
-    setRefreshKey(prev => prev + 1); // triggers re-render of TrendDashboard
+    setRefreshKey(prev => prev + 1);
   };
 
   const goToPreviousDay = () => setCurrentDate(prev => shiftDate(prev, -1));
@@ -76,7 +97,14 @@ const Journal = () => {
   }
 
   return (
-    <div style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+    <motion.div
+      initial="initial"
+      animate="in"
+      exit="out"
+      variants={pageVariants}
+      transition={pageTransition}
+      style={{ fontFamily: "'Inter Tight', sans-serif" }}
+    >
       <JournalView
         entry={entry}
         date={currentDate}
@@ -86,10 +114,10 @@ const Journal = () => {
         <TrendDashboard key={refreshKey} />
 
         <div className="flex justify-between mt-6 px-4 text-sm">
-          <button onClick={goToPreviousDay} className="text-blue-600 hover:underline">
+          <button onClick={goToPreviousDay} className="text-[#876093] hover:underline">
             ← Previous Day
           </button>
-          <button onClick={goToNextDay} className="text-blue-600 hover:underline">
+          <button onClick={goToNextDay} className="text-[#876093] hover:underline">
             Next Day →
           </button>
         </div>
@@ -97,13 +125,13 @@ const Journal = () => {
         <div className="flex justify-center mt-4">
           <a
             href="/learn"
-            className="text-blue-600 hover:text-blue-800 underline font-medium text-sm"
+            className="text-[#876093] hover:text-[#55385f] underline font-medium text-sm"
           >
-            Learn More
+            Go to Content Hub
           </a>
         </div>
       </JournalView>
-    </div>
+    </motion.div>
   );
 };
 
