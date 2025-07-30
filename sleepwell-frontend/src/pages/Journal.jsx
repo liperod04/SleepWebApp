@@ -1,8 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import SleepJournalForm from '../components/SleepJournalForm';
+import JournalView from '../components/JournalView';
+import TrendDashboard from '../components/TrendDashboard';
 
 // Utility functions
-const todayString = () => new Date().toISOString().split('T')[0];
+const todayString = () => {
+  const d = new Date();
+  d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+  return d.toISOString().split('T')[0];
+};
 
 const shiftDate = (dateStr, offsetDays) => {
   const d = new Date(dateStr);
@@ -13,8 +18,8 @@ const shiftDate = (dateStr, offsetDays) => {
 const Journal = () => {
   const [currentDate, setCurrentDate] = useState(todayString());
   const [entry, setEntry] = useState(null);
+  const [refreshKey, setRefreshKey] = useState(0); // used to re-render TrendDashboard
 
-  // Fetch entry for the selected date from the backend
   useEffect(() => {
     const fetchEntry = async () => {
       try {
@@ -23,7 +28,6 @@ const Journal = () => {
         );
 
         if (res.status === 404) {
-          // No entry exists yet
           setEntry({
             timeInBed: '',
             timeToSleep: '',
@@ -48,7 +52,7 @@ const Journal = () => {
         setEntry(data);
       } catch (err) {
         console.error("Error loading entry:", err);
-        setEntry(null); // Or set a fallback UI
+        setEntry(null);
       }
     };
 
@@ -57,31 +61,48 @@ const Journal = () => {
 
   const handleSubmit = (updatedEntry) => {
     console.log(`Saving entry for ${currentDate}:`, updatedEntry);
-    // No mockEntries update needed anymore — real backend is used
+    setRefreshKey(prev => prev + 1); // triggers re-render of TrendDashboard
   };
 
   const goToPreviousDay = () => setCurrentDate(prev => shiftDate(prev, -1));
   const goToNextDay = () => setCurrentDate(prev => shiftDate(prev, 1));
 
-  if (!entry) return <div className="text-center">Loading...</div>;
+  if (!entry) {
+    return (
+      <div className="text-center" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+        Loading...
+      </div>
+    );
+  }
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-8 bg-white shadow-md rounded-2xl">
-      <div className="flex justify-between items-center mb-6">
-        <button onClick={goToPreviousDay} className="text-sm text-blue-600 hover:underline">
-          ← Previous Day
-        </button>
-        <h2 className="text-xl font-semibold">{currentDate}</h2>
-        <button onClick={goToNextDay} className="text-sm text-blue-600 hover:underline">
-          Next Day →
-        </button>
-      </div>
-
-      <SleepJournalForm
-        initialEntry={entry}
+    <div style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+      <JournalView
+        entry={entry}
         date={currentDate}
         onSubmit={handleSubmit}
-      />
+        tip="Avoid caffeine after 6pm for better sleep quality."
+      >
+        <TrendDashboard key={refreshKey} />
+
+        <div className="flex justify-between mt-6 px-4 text-sm">
+          <button onClick={goToPreviousDay} className="text-blue-600 hover:underline">
+            ← Previous Day
+          </button>
+          <button onClick={goToNextDay} className="text-blue-600 hover:underline">
+            Next Day →
+          </button>
+        </div>
+
+        <div className="flex justify-center mt-4">
+          <a
+            href="/learn"
+            className="text-blue-600 hover:text-blue-800 underline font-medium text-sm"
+          >
+            Learn More
+          </a>
+        </div>
+      </JournalView>
     </div>
   );
 };

@@ -43,6 +43,16 @@ const ContentHub = () => {
           />
         ))}
       </div>
+
+      {/* Back to Journal Button */}
+      <div className="mt-10 text-center">
+        <a
+          href="/"
+          className="text-blue-600 hover:text-blue-800 underline font-medium text-sm"
+        >
+          ← Back to Journal
+        </a>
+      </div>
     </div>
   );
 };
